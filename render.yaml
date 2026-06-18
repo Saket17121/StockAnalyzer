@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: stock-analysis-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: CACHE_TTL_SECONDS
+        value: "3600"
+      - key: SEC_EDGAR_USER_AGENT
+        value: "StockAnalysisApp/1.0"
+      - key: CORS_ORIGINS
+        sync: false   # Set this in Render dashboard to your Vercel URL
+      - key: FINNHUB_API_KEY
+        sync: false   # Optional — set in Render dashboard if you have one
+    healthCheckPath: /api/health
+    autoDeploy: true
